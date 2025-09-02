@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Basic Info Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      background-color: #f0f0f0;
+    }
+    form {
+      background-color: #fff;
+      padding: 20px;
+      max-width: 400px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      box-sizing: border-box;
+    }
+    input[type="submit"] {
+      margin-top: 20px;
+      padding: 10px 15px;
+      background-color: #28a745;
+      border: none;
+      color: white;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+    .error {
+      color: red;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <form onsubmit="return validatePassword()">
+    <h2>Basic Information Form</h2>
+
+    <label for="name">Full Name:</label>
+    <input type="text" id="name" name="name" required>
+
+    <label for="email">Email Address:</label>
+    <input type="email" id="email" name="email" required>
+
+    <label for="phone">Phone Number:</label>
+    <input type="text" id="phone" name="phone" required>
+
+    <label for="password">Enter Password:</label>
+    <input type="password" id="password" name="password" required>
+
+    <div class="error" id="error-message"></div>
+
+    <input type="submit" value="Submit">
+  </form>
+
+  <script>
+    function validatePassword() {
+      const passwordInput = document.getElementById("password").value;
+      const errorMessage = document.getElementById("error-message");
+
+      if (passwordInput !== "SAMARTH") {
+        errorMessage.textContent = "Incorrect password. Please enter 'SAMARTH'.";
+        return false;
+      }
+
+      // Clear error message if password is correct
+      errorMessage.textContent = "";
+
+      // Replace body content with "YOUR BALANCE IS UNLIMITED" and set background blue
+      document.body.style.backgroundColor = "blue";
+      document.body.innerHTML = `
+        <div style="
+          color: white;
+          font-size: 36px;
+          text-align: center;
+          margin-top: 20%;
+          font-weight: bold;
+        ">
+          YOUR BALANCE IS UNLIMITED
+        </div>
+      `;
+      return false; // prevent form submission so the page doesn't reload
+    }
+  </script>
+
+</body>
+</html>
